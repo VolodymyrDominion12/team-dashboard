@@ -137,11 +137,23 @@ API (owner-only, лише читання):
   типовий root `specs`; помилки конфігу повертаються окремо.
 - `GET /dsh-team-dashboard/pipeline/file?workspaceId=<id>&path=<relative>` — текстовий
   preview до 200 KiB. Дозволені лише файли під `specs.roots` і `tasks/`; заборонені
-  `runs/`, вихід із workspace, symlink назовні та бінарні файли. Записів Pipeline не робить.
+  `runs/`, вихід із workspace, symlink назовні та бінарні файли.
+- `POST /dsh-team-dashboard/pipeline/intake` — створення `tasks/<KEY>-team/input.md`
+  (режими `solo`/`solo-test`/`review`/`full`, типи `auto`/`bug`/`feature`, галочки
+  глибокого дослідження й звіту; без перезапису наявного `input.md`).
+- `POST /dsh-team-dashboard/pipeline/attachments` — по одному файлу вкладення (≤ 14 MiB
+  JSON, base64; до 20 файлів, ≤ 10 MiB кожен, ≤ 40 MiB сумарно у `tasks/<KEY>-team/attachments/`;
+  `.docx`/`.xlsx` зберігаються без автовитягу тексту).
+- `POST /dsh-team-dashboard/pipeline/run`, `GET /dsh-team-dashboard/pipeline/runs`,
+  `POST /dsh-team-dashboard/pipeline/runs/stop` — запуск `research`/`author`/обраної ролі
+  через `ctx.agents` + `runRoleAttempts` (до 3 активних прогонів і 1 `author` на workspace),
+  bounded summary без відкриття `runs/` у `/pipeline/file`, запис `tasks/<KEY>-team/research.md`
+  після успішного `research`.
 
-Обмеження: агентів із цієї сторінки не запускають; тут немає intake, конвеєра/G0–G5-гейтів,
-активних агентів, metrics, git-ops чи PR. Це наступні етапи, а не частина v4. Вміст файлів
-може містити ПДн/секрети тестів, тому preview доступний лише власнику й не логується.
+Обмеження: у цій версії немає Git-операцій/Pull Requests, звіту `reporter`, перегляду коду
+за `шлях:рядок`, метрик вартості й Docker/`make run` devserver. Вміст файлів і вкладень може
+містити ПДн/секрети — UI попереджає замаскувати їх перед завантаженням, доступ owner-only,
+вміст не логується в Host-логи, а в промптах описи/вкладення явно ізольовані як дані.
 
 ## Команди, тести й Makefile
 

@@ -142,6 +142,43 @@ window.__ModuleLoader__.load({
       pipelineNextTicketCreated: 'Task created — start the author',
       pipelineNextResearchReady: 'Research ready (research.md) — review and start the author',
       pipelineNextNoSpec: 'No spec: notes are in tasks/',
+      pipelineNewTask: 'New task',
+      pipelineCloseForm: 'Cancel',
+      pipelineIntakeTicket: 'Ticket (e.g. FS-1234)',
+      pipelineIntakeTitle: 'Title',
+      pipelineIntakeMode: 'Mode',
+      pipelineIntakeType: 'Task type',
+      pipelineIntakeDescription: 'Description',
+      pipelineIntakeResearch: 'Deep research first',
+      pipelineIntakeReport: 'Report after completion',
+      pipelineIntakeAttachments: 'Attachments (max 20 files, 10 MiB each)',
+      pipelineIntakeDropHint: 'Drop files here or paste screenshots (Ctrl+V). DOCX/XLSX are stored as files without text extraction.',
+      pipelineIntakePiiWarning: 'Mask personal data (PII) and secrets before uploading screenshots or logs.',
+      pipelineIntakeSubmit: 'Create task',
+      pipelineIntakeSubmitting: 'Creating…',
+      pipelineIntakeCreated: 'Task created',
+      pipelineIntakeAttachFailed: 'Some attachments failed to upload',
+      pipelineRemoveFile: 'Remove file',
+      pipelineModeSolo: 'solo (category C)',
+      pipelineModeSoloTest: 'solo-test (category B)',
+      pipelineModeReview: 'review (category B, risky)',
+      pipelineModeFull: 'full (category A, spec + G1)',
+      pipelineTypeAuto: 'Auto',
+      pipelineTypeBug: 'Bug',
+      pipelineTypeFeature: 'Feature',
+      pipelineRunResearch: 'Deep research',
+      pipelineRunAuthor: 'Start author',
+      pipelineRunRole: 'Run role',
+      pipelineRoleSelect: 'Role',
+      pipelineRunsTitle: 'Pipeline runs',
+      pipelineRunsActive: 'Active',
+      pipelineRunsRecent: 'Recent',
+      pipelineRunsEmpty: 'No runs in this session yet.',
+      pipelineRunsStop: 'Stop',
+      pipelineRunsStopping: 'Stopping…',
+      pipelineAgentsUnavailable: 'Agent service is unavailable in this DSH profile; running roles from the UI is disabled.',
+      pipelineRunStarted: 'Run started',
+      pipelineRunFailed: 'Could not start run',
     }
     const uk = {
       panel: 'Команда',
@@ -277,6 +314,43 @@ window.__ModuleLoader__.load({
       pipelineNextTicketCreated: 'Задача створена — запустіть автора',
       pipelineNextResearchReady: 'Дослідження готове (research.md) — ознайомтесь і запустіть автора',
       pipelineNextNoSpec: 'Задача без спеки: нотатки в tasks/',
+      pipelineNewTask: 'Нова задача',
+      pipelineCloseForm: 'Скасувати',
+      pipelineIntakeTicket: 'Тікет (напр. FS-1234)',
+      pipelineIntakeTitle: 'Назва',
+      pipelineIntakeMode: 'Режим',
+      pipelineIntakeType: 'Тип задачі',
+      pipelineIntakeDescription: 'Опис',
+      pipelineIntakeResearch: 'Глибоке дослідження першим етапом',
+      pipelineIntakeReport: 'Звіт після завершення',
+      pipelineIntakeAttachments: 'Вкладення (до 20 файлів, до 10 МіБ кожен)',
+      pipelineIntakeDropHint: 'Перетягніть файли сюди або вставте скріншоти (Ctrl+V). DOCX/XLSX зберігаються без автовитягу тексту.',
+      pipelineIntakePiiWarning: 'Замаскуйте персональні дані (ПДн) і секрети перед завантаженням скріншотів або логів.',
+      pipelineIntakeSubmit: 'Створити задачу',
+      pipelineIntakeSubmitting: 'Створення…',
+      pipelineIntakeCreated: 'Задачу створено',
+      pipelineIntakeAttachFailed: 'Частину вкладень не вдалося завантажити',
+      pipelineRemoveFile: 'Прибрати файл',
+      pipelineModeSolo: 'solo (категорія C)',
+      pipelineModeSoloTest: 'solo-test (категорія B)',
+      pipelineModeReview: 'review (категорія B, ризикова)',
+      pipelineModeFull: 'full (категорія A, спека + G1)',
+      pipelineTypeAuto: 'Авто',
+      pipelineTypeBug: 'Баг',
+      pipelineTypeFeature: 'Фіча',
+      pipelineRunResearch: 'Глибоке дослідження',
+      pipelineRunAuthor: 'Запустити автора',
+      pipelineRunRole: 'Запустити роль',
+      pipelineRoleSelect: 'Роль',
+      pipelineRunsTitle: 'Запуски Pipeline',
+      pipelineRunsActive: 'Активні',
+      pipelineRunsRecent: 'Останні',
+      pipelineRunsEmpty: 'У цій сесії запусків ще не було.',
+      pipelineRunsStop: 'Зупинити',
+      pipelineRunsStopping: 'Зупинка…',
+      pipelineAgentsUnavailable: 'Сервіс агентів недоступний у цьому профілі DSH; запуск ролей із UI вимкнено.',
+      pipelineRunStarted: 'Запуск стартував',
+      pipelineRunFailed: 'Не вдалося запустити роль',
     }
     const ru = {
       panel: 'Команда',
@@ -412,6 +486,43 @@ window.__ModuleLoader__.load({
       pipelineNextTicketCreated: 'Задача создана — запустите автора',
       pipelineNextResearchReady: 'Исследование готово (research.md) — изучите и запустите автора',
       pipelineNextNoSpec: 'Задача без спеки: заметки в tasks/',
+      pipelineNewTask: 'Новая задача',
+      pipelineCloseForm: 'Отмена',
+      pipelineIntakeTicket: 'Тикет (напр. FS-1234)',
+      pipelineIntakeTitle: 'Название',
+      pipelineIntakeMode: 'Режим',
+      pipelineIntakeType: 'Тип задачи',
+      pipelineIntakeDescription: 'Описание',
+      pipelineIntakeResearch: 'Глубокое исследование первым этапом',
+      pipelineIntakeReport: 'Отчёт после завершения',
+      pipelineIntakeAttachments: 'Вложения (до 20 файлов, до 10 МиБ каждый)',
+      pipelineIntakeDropHint: 'Перетащите файлы сюда или вставьте скриншоты (Ctrl+V). DOCX/XLSX сохраняются без извлечения текста.',
+      pipelineIntakePiiWarning: 'Замаскируйте персональные данные (ПДн) и секреты перед загрузкой скриншотов или логов.',
+      pipelineIntakeSubmit: 'Создать задачу',
+      pipelineIntakeSubmitting: 'Создание…',
+      pipelineIntakeCreated: 'Задача создана',
+      pipelineIntakeAttachFailed: 'Часть вложений не удалось загрузить',
+      pipelineRemoveFile: 'Убрать файл',
+      pipelineModeSolo: 'solo (категория C)',
+      pipelineModeSoloTest: 'solo-test (категория B)',
+      pipelineModeReview: 'review (категория B, рискованная)',
+      pipelineModeFull: 'full (категория A, спека + G1)',
+      pipelineTypeAuto: 'Авто',
+      pipelineTypeBug: 'Баг',
+      pipelineTypeFeature: 'Фича',
+      pipelineRunResearch: 'Глубокое исследование',
+      pipelineRunAuthor: 'Запустить автора',
+      pipelineRunRole: 'Запустить роль',
+      pipelineRoleSelect: 'Роль',
+      pipelineRunsTitle: 'Запуски Pipeline',
+      pipelineRunsActive: 'Активные',
+      pipelineRunsRecent: 'Последние',
+      pipelineRunsEmpty: 'В этой сессии запусков ещё не было.',
+      pipelineRunsStop: 'Остановить',
+      pipelineRunsStopping: 'Остановка…',
+      pipelineAgentsUnavailable: 'Сервис агентов недоступен в этом профиле DSH; запуск ролей из UI выключен.',
+      pipelineRunStarted: 'Запуск стартовал',
+      pipelineRunFailed: 'Не удалось запустить роль',
     }
     const zh = {
       panel: '团队',
@@ -547,6 +658,43 @@ window.__ModuleLoader__.load({
       pipelineNextTicketCreated: '任务已创建 — 启动作者',
       pipelineNextResearchReady: '调研已完成 (research.md) — 查看并启动作者',
       pipelineNextNoSpec: '没有规格：说明在 tasks/ 中',
+      pipelineNewTask: '新建任务',
+      pipelineCloseForm: '取消',
+      pipelineIntakeTicket: '工单 (例如 FS-1234)',
+      pipelineIntakeTitle: '标题',
+      pipelineIntakeMode: '模式',
+      pipelineIntakeType: '任务类型',
+      pipelineIntakeDescription: '描述',
+      pipelineIntakeResearch: '先执行深度调研',
+      pipelineIntakeReport: '完成后生成报告',
+      pipelineIntakeAttachments: '附件 (最多 20 个，单个 10 MiB)',
+      pipelineIntakeDropHint: '拖放文件到此处或粘贴截图 (Ctrl+V)。DOCX/XLSX 仅作为文件保存，不自动提取文本。',
+      pipelineIntakePiiWarning: '上传截图或日志前请先遮盖个人数据 (PII) 与密钥。',
+      pipelineIntakeSubmit: '创建任务',
+      pipelineIntakeSubmitting: '正在创建…',
+      pipelineIntakeCreated: '任务已创建',
+      pipelineIntakeAttachFailed: '部分附件上传失败',
+      pipelineRemoveFile: '移除文件',
+      pipelineModeSolo: 'solo (C 类)',
+      pipelineModeSoloTest: 'solo-test (B 类)',
+      pipelineModeReview: 'review (B 类，高风险)',
+      pipelineModeFull: 'full (A 类，规格 + G1)',
+      pipelineTypeAuto: '自动',
+      pipelineTypeBug: '缺陷',
+      pipelineTypeFeature: '新功能',
+      pipelineRunResearch: '深度调研',
+      pipelineRunAuthor: '启动作者',
+      pipelineRunRole: '运行角色',
+      pipelineRoleSelect: '角色',
+      pipelineRunsTitle: 'Pipeline 运行',
+      pipelineRunsActive: '进行中',
+      pipelineRunsRecent: '最近',
+      pipelineRunsEmpty: '本次会话尚无运行记录。',
+      pipelineRunsStop: '停止',
+      pipelineRunsStopping: '正在停止…',
+      pipelineAgentsUnavailable: '当前 DSH 配置中 Agent 服务不可用；已禁用界面启动角色。',
+      pipelineRunStarted: '运行已启动',
+      pipelineRunFailed: '无法启动角色',
     }
 
     const css = `
@@ -664,6 +812,20 @@ window.__ModuleLoader__.load({
       .td-file-directory { color: var(--dsw-alias-label-secondary); font-size: 12px; overflow-wrap: anywhere; }
       .td-preview-card { margin-top: 12px; }
       .td-preview-card:focus { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
+      .td-intake-card { margin: 12px 0; }
+      .td-intake-card:focus { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
+      .td-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px; margin-top: 8px; }
+      .td-form-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--dsw-alias-label-secondary); }
+      .td-textarea { width: 100%; box-sizing: border-box; min-height: 92px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px; background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); padding: 8px; font: inherit; font-size: 13px; resize: vertical; }
+      .td-textarea:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; }
+      .td-form-checks { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+      .td-file-drop { margin-top: 10px; border: 1px dashed var(--dsw-alias-border-l1); border-radius: 8px; padding: 10px; background: var(--dsw-alias-bg-base); }
+      .td-attach-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+      .td-attach-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--dsw-alias-label-secondary); }
+      .td-runs-panel { margin: 12px 0; }
+      .td-runs-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+      .td-run-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px; background: var(--dsw-alias-bg-base); padding: 8px 10px; font-size: 12px; }
+      .td-task-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--dsw-alias-border-l1); }
       .td-preview-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
       .td-preview-title { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
       .td-state { color: var(--dsw-alias-label-secondary); font-size: 13px; padding: 24px 0; }
@@ -1912,6 +2074,25 @@ window.__ModuleLoader__.load({
       const [showDone, setShowDone] = React.useState(false)
       const [stageFilter, setStageFilter] = React.useState('')
       const [preview, setPreview] = React.useState(null)
+      const [runsData, setRunsData] = React.useState(null)
+      const [runsError, setRunsError] = React.useState('')
+      const [runNotice, setRunNotice] = React.useState('')
+      const [runActionError, setRunActionError] = React.useState('')
+      const [stoppingRunId, setStoppingRunId] = React.useState('')
+      const [selectedRole, setSelectedRole] = React.useState('')
+      const [intakeOpen, setIntakeOpen] = React.useState(false)
+      const [intakeTicket, setIntakeTicket] = React.useState('')
+      const [intakeTitle, setIntakeTitle] = React.useState('')
+      const [intakeMode, setIntakeMode] = React.useState('full')
+      const [intakeType, setIntakeType] = React.useState('auto')
+      const [intakeDesc, setIntakeDesc] = React.useState('')
+      const [intakeResearch, setIntakeResearch] = React.useState(true)
+      const [intakeReport, setIntakeReport] = React.useState(true)
+      const [intakeFiles, setIntakeFiles] = React.useState([])
+      const [intakeBusy, setIntakeBusy] = React.useState(false)
+      const [intakeError, setIntakeError] = React.useState('')
+      const intakeRef = React.useRef(null)
+      const prevActiveCountRef = React.useRef(0)
       const workspaceIdRef = React.useRef(workspaceId)
       workspaceIdRef.current = workspaceId
       const previewRequestRef = React.useRef(0)
@@ -1936,7 +2117,57 @@ window.__ModuleLoader__.load({
         setStageFilter('')
         setPipeline(null)
         setPipelineError('')
+        setRunsData(null)
+        setRunsError('')
+        setRunNotice('')
+        setRunActionError('')
+        setStoppingRunId('')
+        setSelectedRole('')
+        setIntakeError('')
+        prevActiveCountRef.current = 0
       }, [workspaceId])
+
+      const activeRunsCount = runsData && Array.isArray(runsData.active) ? runsData.active.length : 0
+
+      React.useEffect(function () {
+        if (workspaceId === '' || !hasWorkspaces) return undefined
+        let cancelled = false
+        function loadRuns() {
+          fetch('/dsh-team-dashboard/pipeline/runs?workspaceId=' + encodeURIComponent(workspaceId), { credentials: 'same-origin' })
+            .then(function (response) {
+              return response.json().catch(function () { return {} }).then(function (body) {
+                if (!response.ok) throw new Error(body.error || ('HTTP ' + response.status))
+                return body
+              })
+            })
+            .then(function (body) {
+              if (cancelled) return
+              const nextCount = Array.isArray(body.active) ? body.active.length : 0
+              setRunsData(body)
+              setRunsError('')
+              if (prevActiveCountRef.current > 0 && nextCount === 0) {
+                setReload(function (value) { return value + 1 })
+              }
+              prevActiveCountRef.current = nextCount
+            })
+            .catch(function (failure) {
+              if (!cancelled) setRunsError(failure && failure.message ? failure.message : String(failure))
+            })
+        }
+        loadRuns()
+        if (activeRunsCount === 0) return function () { cancelled = true }
+        const timer = window.setInterval(loadRuns, 3000)
+        return function () {
+          cancelled = true
+          window.clearInterval(timer)
+        }
+      }, [workspaceId, hasWorkspaces, reload, activeRunsCount])
+
+      React.useEffect(function () {
+        if (intakeOpen && intakeRef.current && typeof intakeRef.current.focus === 'function') {
+          intakeRef.current.focus()
+        }
+      }, [intakeOpen])
 
       const previewPath = preview === null ? '' : preview.path
       const previewLoading = preview !== null && preview.loading === true
@@ -2024,6 +2255,355 @@ window.__ModuleLoader__.load({
 
       function refresh() {
         setReload(function (value) { return value + 1 })
+      }
+
+      function fileToBase64(file) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader()
+          reader.onload = function () {
+            const value = typeof reader.result === 'string' ? reader.result : ''
+            const comma = value.indexOf(',')
+            resolve(comma >= 0 ? value.slice(comma + 1) : value)
+          }
+          reader.onerror = function () { reject(new Error('Cannot read ' + file.name)) }
+          reader.readAsDataURL(file)
+        })
+      }
+
+      function appendIntakeFiles(fileList) {
+        const incoming = Array.from(fileList || [])
+        if (incoming.length === 0) return
+        setIntakeFiles(function (previous) {
+          return previous.concat(incoming).slice(0, 20)
+        })
+      }
+
+      function submitIntake(event) {
+        event.preventDefault()
+        if (intakeBusy || workspaceId === '') return
+        const currentWorkspace = workspaceId
+        setIntakeBusy(true)
+        setIntakeError('')
+        setRunNotice('')
+        fetch('/dsh-team-dashboard/pipeline/intake', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            workspaceId: currentWorkspace,
+            ticket: intakeTicket.trim(),
+            title: intakeTitle.trim(),
+            mode: intakeMode,
+            taskType: intakeType,
+            description: intakeDesc,
+            research: intakeResearch,
+            report: intakeReport,
+          }),
+        })
+          .then(function (response) {
+            return response.json().catch(function () { return {} }).then(function (body) {
+              if (!response.ok) throw new Error(body.error || ('HTTP ' + response.status))
+              return body
+            })
+          })
+          .then(async function (body) {
+            const ticket = body.task && body.task.ticket ? body.task.ticket : intakeTicket.trim()
+            const failed = []
+            for (const file of intakeFiles) {
+              try {
+                const data = await fileToBase64(file)
+                const upload = await fetch('/dsh-team-dashboard/pipeline/attachments', {
+                  method: 'POST',
+                  credentials: 'same-origin',
+                  headers: { 'content-type': 'application/json' },
+                  body: JSON.stringify({
+                    workspaceId: currentWorkspace,
+                    ticket: ticket,
+                    name: file.name || 'clipboard.png',
+                    data: data,
+                  }),
+                })
+                if (!upload.ok) {
+                  const errBody = await upload.json().catch(function () { return {} })
+                  failed.push((file.name || 'file') + ': ' + (errBody.error || ('HTTP ' + upload.status)))
+                }
+              } catch (uploadError) {
+                failed.push((file.name || 'file') + ': ' + (uploadError && uploadError.message ? uploadError.message : String(uploadError)))
+              }
+            }
+            if (workspaceIdRef.current !== currentWorkspace) return
+            setIntakeTicket('')
+            setIntakeTitle('')
+            setIntakeDesc('')
+            setIntakeFiles([])
+            setIntakeOpen(false)
+            setRunNotice(t('pipelineIntakeCreated') + ': ' + ticket)
+            if (failed.length > 0) setIntakeError(t('pipelineIntakeAttachFailed') + ' — ' + failed.join('; '))
+            refresh()
+          })
+          .catch(function (failure) {
+            if (workspaceIdRef.current !== currentWorkspace) return
+            setIntakeError(failure && failure.message ? failure.message : String(failure))
+          })
+          .finally(function () {
+            if (workspaceIdRef.current === currentWorkspace) setIntakeBusy(false)
+          })
+      }
+
+      function startPipelineAction(ticket, action, role) {
+        if (workspaceId === '' || !ticket) return
+        const currentWorkspace = workspaceId
+        setRunActionError('')
+        setRunNotice('')
+        fetch('/dsh-team-dashboard/pipeline/run', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            workspaceId: currentWorkspace,
+            ticket: ticket,
+            action: action,
+            ...(role ? { role: role } : {}),
+          }),
+        })
+          .then(function (response) {
+            return response.json().catch(function () { return {} }).then(function (body) {
+              if (!response.ok) throw new Error(body.error || ('HTTP ' + response.status))
+              return body
+            })
+          })
+          .then(function (body) {
+            if (workspaceIdRef.current !== currentWorkspace) return
+            const label = body.run ? (body.run.ticket + ' · ' + body.run.role) : ticket
+            setRunNotice(t('pipelineRunStarted') + ': ' + label)
+            refresh()
+          })
+          .catch(function (failure) {
+            if (workspaceIdRef.current !== currentWorkspace) return
+            setRunActionError(t('pipelineRunFailed') + ': ' + (failure && failure.message ? failure.message : String(failure)))
+          })
+      }
+
+      function stopPipelineRun(runId) {
+        if (workspaceId === '' || !runId || stoppingRunId !== '') return
+        const currentWorkspace = workspaceId
+        setStoppingRunId(runId)
+        setRunActionError('')
+        fetch('/dsh-team-dashboard/pipeline/runs/stop', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ workspaceId: currentWorkspace, runId: runId }),
+        })
+          .then(function (response) {
+            return response.json().catch(function () { return {} }).then(function (body) {
+              if (!response.ok) throw new Error(body.error || ('HTTP ' + response.status))
+              return body
+            })
+          })
+          .then(function () {
+            if (workspaceIdRef.current === currentWorkspace) refresh()
+          })
+          .catch(function (failure) {
+            if (workspaceIdRef.current === currentWorkspace) {
+              setRunActionError(failure && failure.message ? failure.message : String(failure))
+            }
+          })
+          .finally(function () {
+            if (workspaceIdRef.current === currentWorkspace) setStoppingRunId('')
+          })
+      }
+
+      function renderIntakeForm() {
+        if (!intakeOpen) return null
+        return h('section', {
+          ref: intakeRef,
+          tabIndex: -1,
+          className: 'td-card td-intake-card',
+          'aria-label': t('pipelineNewTask'),
+          onPaste: function (event) {
+            const files = event.clipboardData && event.clipboardData.files
+            if (files && files.length > 0) appendIntakeFiles(files)
+          },
+        },
+        h('div', { className: 'td-preview-head' },
+          h('h2', { className: 'td-section-title', style: { margin: 0 } }, t('pipelineNewTask')),
+          h('button', {
+            type: 'button',
+            className: 'td-button td-button-small',
+            onClick: function () { setIntakeOpen(false) },
+            disabled: intakeBusy,
+          }, t('pipelineCloseForm'))
+        ),
+        h('form', { onSubmit: submitIntake },
+          h('div', { className: 'td-form-grid' },
+            h('label', { className: 'td-form-field' },
+              t('pipelineIntakeTicket'),
+              h('input', {
+                type: 'text',
+                className: 'td-input',
+                required: true,
+                value: intakeTicket,
+                placeholder: 'FS-1234',
+                onChange: function (event) { setIntakeTicket(event.target.value) },
+              })
+            ),
+            h('label', { className: 'td-form-field' },
+              t('pipelineIntakeTitle'),
+              h('input', {
+                type: 'text',
+                className: 'td-input',
+                required: true,
+                value: intakeTitle,
+                onChange: function (event) { setIntakeTitle(event.target.value) },
+              })
+            ),
+            h('label', { className: 'td-form-field' },
+              t('pipelineIntakeMode'),
+              h('select', {
+                className: 'td-select',
+                value: intakeMode,
+                onChange: function (event) { setIntakeMode(event.target.value) },
+              },
+              h('option', { value: 'full' }, t('pipelineModeFull')),
+              h('option', { value: 'review' }, t('pipelineModeReview')),
+              h('option', { value: 'solo-test' }, t('pipelineModeSoloTest')),
+              h('option', { value: 'solo' }, t('pipelineModeSolo'))
+              )
+            ),
+            h('label', { className: 'td-form-field' },
+              t('pipelineIntakeType'),
+              h('select', {
+                className: 'td-select',
+                value: intakeType,
+                onChange: function (event) { setIntakeType(event.target.value) },
+              },
+              h('option', { value: 'auto' }, t('pipelineTypeAuto')),
+              h('option', { value: 'bug' }, t('pipelineTypeBug')),
+              h('option', { value: 'feature' }, t('pipelineTypeFeature'))
+              )
+            )
+          ),
+          h('label', { className: 'td-form-field', style: { marginTop: '10px' } },
+            t('pipelineIntakeDescription'),
+            h('textarea', {
+              className: 'td-textarea',
+              value: intakeDesc,
+              onChange: function (event) { setIntakeDesc(event.target.value) },
+            })
+          ),
+          h('div', { className: 'td-form-checks' },
+            h('label', { className: 'td-pipeline-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: intakeResearch,
+                onChange: function (event) { setIntakeResearch(event.target.checked) },
+              }),
+              t('pipelineIntakeResearch')
+            ),
+            h('label', { className: 'td-pipeline-check' },
+              h('input', {
+                type: 'checkbox',
+                checked: intakeReport,
+                onChange: function (event) { setIntakeReport(event.target.checked) },
+              }),
+              t('pipelineIntakeReport')
+            )
+          ),
+          h('div', {
+            className: 'td-file-drop',
+            onDragOver: function (event) { event.preventDefault() },
+            onDrop: function (event) {
+              event.preventDefault()
+              if (event.dataTransfer && event.dataTransfer.files) appendIntakeFiles(event.dataTransfer.files)
+            },
+          },
+          h('label', { className: 'td-form-field' },
+            t('pipelineIntakeAttachments'),
+            h('input', {
+              type: 'file',
+              multiple: true,
+              onChange: function (event) {
+                appendIntakeFiles(event.target.files)
+                event.target.value = ''
+              },
+            })
+          ),
+          h('div', { className: 'td-hint', style: { marginTop: '6px' } }, t('pipelineIntakeDropHint')),
+          h('div', { className: 'td-warning' }, t('pipelineIntakePiiWarning')),
+          intakeFiles.length > 0
+            ? h('ul', { className: 'td-attach-list', role: 'list' },
+              intakeFiles.map(function (file, index) {
+                return h('li', { key: (file.name || 'file') + '-' + index, className: 'td-attach-item' },
+                  h('span', { className: 'td-mono' }, (file.name || 'file') + ' (' + Math.round((file.size || 0) / 1024) + ' KiB)'),
+                  h('button', {
+                    type: 'button',
+                    className: 'td-button td-button-small',
+                    onClick: function () {
+                      setIntakeFiles(function (previous) { return previous.filter(function (_item, idx) { return idx !== index }) })
+                    },
+                  }, t('pipelineRemoveFile'))
+                )
+              }))
+            : null
+          ),
+          intakeError !== '' ? h('div', { className: 'td-warning', role: 'alert', style: { marginTop: '8px' } }, intakeError) : null,
+          h('div', { className: 'td-editor-actions' },
+            h('button', {
+              type: 'submit',
+              className: 'td-button',
+              disabled: intakeBusy,
+            }, intakeBusy ? t('pipelineIntakeSubmitting') : t('pipelineIntakeSubmit'))
+          )
+        )
+        )
+      }
+
+      function renderRunsPanel() {
+        if (runsData === null && runsError === '') return null
+        const active = runsData && Array.isArray(runsData.active) ? runsData.active : []
+        const recent = runsData && Array.isArray(runsData.recent) ? runsData.recent : []
+        const unavailable = runsData !== null && runsData.agentServiceAvailable === false
+        if (!unavailable && active.length === 0 && recent.length === 0 && runsError === '') return null
+        return h('section', { className: 'td-card td-runs-panel', 'aria-label': t('pipelineRunsTitle') },
+          h('h2', { className: 'td-section-title', style: { margin: 0 } }, t('pipelineRunsTitle')),
+          unavailable ? h('div', { className: 'td-warning', role: 'status', style: { marginTop: '6px' } }, t('pipelineAgentsUnavailable')) : null,
+          runsError !== '' ? h('div', { className: 'td-warning', role: 'alert', style: { marginTop: '6px' } }, runsError) : null,
+          active.length > 0
+            ? h('div', { style: { marginTop: '8px' } },
+              h('div', { className: 'td-label' }, t('pipelineRunsActive') + ' (' + active.length + ')'),
+              h('ul', { className: 'td-runs-list', role: 'list' },
+                active.map(function (run) {
+                  return h('li', { key: run.id, className: 'td-run-item' },
+                    h('span', { className: 'td-mono' }, run.ticket + ' · ' + run.action + ' (' + run.role + ')'),
+                    h('button', {
+                      type: 'button',
+                      className: 'td-button td-button-small',
+                      disabled: stoppingRunId === run.id,
+                      onClick: function () { stopPipelineRun(run.id) },
+                    }, stoppingRunId === run.id ? t('pipelineRunsStopping') : t('pipelineRunsStop'))
+                  )
+                }))
+            )
+            : null,
+          recent.length > 0
+            ? h('div', { style: { marginTop: '8px' } },
+              h('div', { className: 'td-label' }, t('pipelineRunsRecent') + ' (' + recent.length + ')'),
+              h('ul', { className: 'td-runs-list', role: 'list' },
+                recent.slice(0, 5).map(function (run) {
+                  return h('li', { key: run.id, className: 'td-run-item' },
+                    h('span', { className: 'td-mono' },
+                      run.ticket + ' · ' + run.action + ' (' + run.role + ')'
+                      + (run.model ? ' · ' + run.model : '')
+                      + (run.error ? ' — ' + run.error : '')),
+                    h('span', {
+                      className: 'td-chip ' + (run.status === 'completed' ? 'td-chip-success' : (run.status === 'stopped' ? 'td-chip-warn' : 'td-chip-error')),
+                    }, run.status)
+                  )
+                }))
+            )
+            : null
+        )
       }
 
       function closePreview(restoreFocus) {
@@ -2156,6 +2736,56 @@ window.__ModuleLoader__.load({
               warnings.map(function (warning, index) {
                 return h('li', { key: index }, pipelineWarningText(t, warning))
               })),
+          (function () {
+            const hasInput = Boolean(task.ticket && files.some(function (file) {
+              return file === 'tasks/' + task.ticket + '-team/input.md'
+            }))
+            if (!hasInput) return null
+            const roles = runsData && Array.isArray(runsData.roles) ? runsData.roles : []
+            const canRun = Boolean(runsData && runsData.agentServiceAvailable !== false)
+            const activeList = runsData && Array.isArray(runsData.active) ? runsData.active : []
+            const hasResearcher = roles.includes('researcher')
+            const hasAuthor = roles.includes('author')
+            const researchBusy = activeList.some(function (run) { return run.ticket === task.ticket && run.action === 'research' })
+            const authorBusy = activeList.some(function (run) { return run.action === 'author' })
+            const fallbackRole = selectedRole !== '' && roles.includes(selectedRole) ? selectedRole : (roles[0] || '')
+            return h('div', { className: 'td-task-actions' },
+              hasResearcher
+                ? h('button', {
+                  type: 'button',
+                  className: 'td-button td-button-small',
+                  disabled: !canRun || researchBusy,
+                  onClick: function () { startPipelineAction(task.ticket, 'research', 'researcher') },
+                }, t('pipelineRunResearch'))
+                : null,
+              hasAuthor
+                ? h('button', {
+                  type: 'button',
+                  className: 'td-button td-button-small',
+                  disabled: !canRun || authorBusy,
+                  onClick: function () { startPipelineAction(task.ticket, 'author', 'author') },
+                }, t('pipelineRunAuthor'))
+                : null,
+              (!hasResearcher || !hasAuthor) && roles.length > 0
+                ? h('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '6px' } },
+                  h('select', {
+                    className: 'td-select',
+                    'aria-label': t('pipelineRoleSelect'),
+                    value: fallbackRole,
+                    onChange: function (event) { setSelectedRole(event.target.value) },
+                  }, roles.map(function (roleName) {
+                    return h('option', { key: roleName, value: roleName }, roleName)
+                  })),
+                  h('button', {
+                    type: 'button',
+                    className: 'td-button td-button-small',
+                    disabled: !canRun || fallbackRole === '',
+                    onClick: function () { startPipelineAction(task.ticket, 'role', fallbackRole) },
+                  }, t('pipelineRunRole'))
+                )
+                : null
+            )
+          })(),
           h('details', { className: 'td-pipeline-files' },
             h('summary', null, t('pipelineFiles') + ' (' + files.length + ')'),
             files.length === 0
@@ -2280,6 +2910,11 @@ window.__ModuleLoader__.load({
               t('pipelineShowDone')
             )
           ),
+          renderIntakeForm(),
+          renderRunsPanel(),
+          runNotice !== '' ? h('div', { className: 'td-notice', role: 'status', 'aria-live': 'polite' }, runNotice) : null,
+          runActionError !== '' ? h('div', { className: 'td-warning-card', role: 'alert' }, runActionError) : null,
+          intakeError !== '' && !intakeOpen ? h('div', { className: 'td-warning-card', role: 'alert' }, intakeError) : null,
           renderPreview(),
           visibleTasks.length === 0
             ? h('div', { className: 'td-state' }, t('pipelineEmpty'))
@@ -2310,6 +2945,12 @@ window.__ModuleLoader__.load({
                   return h('option', { key: workspace.id, value: workspace.id }, workspace.title || workspace.path)
                 }))
               ),
+              h('button', {
+                type: 'button',
+                className: 'td-button',
+                onClick: function () { setIntakeOpen(function (value) { return !value }) },
+                disabled: workspaceId === '' || !hasWorkspaces,
+              }, t('pipelineNewTask')),
               h('button', {
                 type: 'button',
                 className: 'td-button',

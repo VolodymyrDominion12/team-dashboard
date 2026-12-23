@@ -118,6 +118,7 @@ async function createEnvironment(root, options = {}) {
       if (key === 'llm') return llm
       if (key === 'subagentModelSelection') return selection
       if (key === 'shell') return shell
+      if (key === 'agents') return options.agents
       return undefined
     },
     tools: {
@@ -609,4 +610,139 @@ test('exposes configured commands to agent tools and bounds their output', async
     () => tools.get('team_command').execute({ id: 'nope' }, exec),
     /Unknown project command "nope"/,
   )
+})
+
+test('registers intake, attachment and run routes and enforces owner-only + 503 without agents', async (t) => {
+  const root = await tempProject(t)
+  const { routes } = await createEnvironment(root)
+
+  for (const endpoint of [
+    '/dsh-team-dashboard/pipeline/intake',
+    '/dsh-team-dashboard/pipeline/attachments',
+    '/dsh-team-dashboard/pipeline/run',
+    '/dsh-team-dashboard/pipeline/runs/stop',
+  ]) {
+    assert.ok(routes.has(endpoint), endpoint)
+    const denied = await callRoute(routes, endpoint, {
+      method: 'POST',
+      peer: { principal: { kind: 'user' } },
+      body: {},
+    })
+    assert.equal(denied.status, 403)
+  }
+  const deniedRuns = await callRoute(routes, '/dsh-team-dashboard/pipeline/runs?workspaceId=ws-1', {
+    peer: { principal: { kind: 'user' } },
+  })
+  assert.equal(deniedRuns.status, 403)
+
+  const created = await callRoute(routes, '/dsh-team-dashboard/pipeline/intake', {
+    method: 'POST',
+    body: {
+      workspaceId: 'ws-1',
+      ticket: 'FS-5001',
+      title: 'Deep research flow',
+      mode: 'full',
+      taskType: 'feature',
+      description: 'Investigate pipeline intake.',
+      research: true,
+    },
+  })
+  assert.equal(created.status, 201)
+  assert.equal(created.json.task.path, 'tasks/FS-5001-team/input.md')
+
+  const dup = await callRoute(routes, '/dsh-team-dashboard/pipeline/intake', {
+    method: 'POST',
+    body: { workspaceId: 'ws-1', ticket: 'FS-5001', title: 'Again', mode: 'full' },
+  })
+  assert.equal(dup.status, 409)
+
+  const attachment = await callRoute(routes, '/dsh-team-dashboard/pipeline/attachments', {
+    method: 'POST',
+    body: {
+      workspaceId: 'ws-1',
+      ticket: 'FS-5001',
+      name: '../note.txt',
+      data: Buffer.from('attachment data').toString('base64'),
+    },
+  })
+  assert.equal(attachment.status, 201)
+  assert.equal(attachment.json.attachment.name, 'note.txt')
+
+  const wrongType = await callRoute(routes, '/dsh-team-dashboard/pipeline/intake', {
+    method: 'POST',
+    contentType: 'text/plain',
+    body: {},
+  })
+  assert.equal(wrongType.status, 415)
+
+  const noAgents = await callRoute(routes, '/dsh-team-dashboard/pipeline/run', {
+    method: 'POST',
+    body: { workspaceId: 'ws-1', ticket: 'FS-5001', action: 'author' },
+  })
+  assert.equal(noAgents.status, 503)
+
+  const runs = await callRoute(routes, '/dsh-team-dashboard/pipeline/runs?workspaceId=ws-1')
+  assert.equal(runs.status, 200)
+  assert.equal(runs.json.agentServiceAvailable, false)
+  assert.deepEqual(runs.json.roles, ['author', 'reviewer'])
+})
+
+test('runs pipeline role with fake agents service, saves research.md and keeps runs/ closed', async (t) => {
+  const root = await tempProject(t)
+  await writeFile(path.join(root, '.dsh', 'team.yml'), `${CONFIG}  researcher:
+    prompt: prompts/author.md
+    models: [{ provider: deepseek-official, model: deepseek-flash }]
+`)
+  const events = []
+  const agents = {
+    async create(opts) {
+      return {
+        agent: {
+          id: opts.sessionId,
+          followup() {
+            events.push({ type: 'assistant/message', data: { content: [{ type: 'text', text: '# Дослідження: FS-5002\n\nOK.' }] } })
+          },
+          async whenIdle() {},
+          cancel() {},
+          session: {
+            get seq() { return events.length },
+            async readEvents() { return [...events] },
+          },
+        },
+        async dispose() {},
+      }
+    },
+  }
+  const { routes } = await createEnvironment(root, { agents })
+
+  await callRoute(routes, '/dsh-team-dashboard/pipeline/intake', {
+    method: 'POST',
+    body: { workspaceId: 'ws-1', ticket: 'FS-5002', title: 'Research run', mode: 'full', research: true },
+  })
+  const started = await callRoute(routes, '/dsh-team-dashboard/pipeline/run', {
+    method: 'POST',
+    body: { workspaceId: 'ws-1', ticket: 'FS-5002', action: 'research' },
+  })
+  assert.equal(started.status, 202)
+  assert.equal(started.json.run.role, 'researcher')
+
+  let runs
+  for (let i = 0; i < 50; i += 1) {
+    runs = await callRoute(routes, '/dsh-team-dashboard/pipeline/runs?workspaceId=ws-1')
+    if (runs.json.active.length === 0) break
+    await new Promise(resolve => setTimeout(resolve, 10))
+  }
+  assert.equal(runs.json.active.length, 0)
+  assert.equal(runs.json.recent[0].status, 'completed')
+  assert.equal(runs.json.recent[0].researchPath, 'tasks/FS-5002-team/research.md')
+
+  const research = await callRoute(routes, '/dsh-team-dashboard/pipeline/file?workspaceId=ws-1&path=tasks%2FFS-5002-team%2Fresearch.md')
+  assert.equal(research.status, 200)
+  assert.match(research.json.content, /FS-5002/)
+
+  const blockedLog = await callRoute(
+    routes,
+    `/dsh-team-dashboard/pipeline/file?workspaceId=ws-1&path=${encodeURIComponent(runs.json.recent[0].logPath)}`,
+  )
+  assert.equal(blockedLog.status, 403)
 })

@@ -4,6 +4,7 @@
  * discovery, plus the owner-only data routes for the Web page.
  */
 
+import crypto from 'node:crypto'
 import {
   DEFAULT_SPEC_ROOTS,
   TEAM_CONFIG_RELATIVE_PATH,
@@ -21,6 +22,12 @@ import { scanSpecs } from './lib/spec-scan.js'
 import { runRoleAttempts } from './lib/role-run.js'
 import { createCommandCenter } from './lib/command-center.js'
 import { discoverPipeline, readPipelineFile } from './lib/pipeline.js'
+import {
+  MAX_ATTACHMENT_JSON_BYTES,
+  createTaskInput,
+  saveTaskAttachment,
+} from './lib/intake.js'
+import { PipelineRunError, createPipelineRunner } from './lib/pipeline-runner.js'
 
 export const name = 'team-dashboard'
 export const inject = ['tools', 'subagents', 'webServer', 'workspaceRegistry', 'workingDirectory', 'llm']
@@ -37,6 +44,11 @@ const ROUTE_COMMAND_RUN = `${ROUTE_PREFIX}/commands/run`
 const ROUTE_COMMAND_STOP = `${ROUTE_PREFIX}/commands/stop`
 const ROUTE_PIPELINE = `${ROUTE_PREFIX}/pipeline`
 const ROUTE_PIPELINE_FILE = `${ROUTE_PREFIX}/pipeline/file`
+const ROUTE_PIPELINE_INTAKE = `${ROUTE_PREFIX}/pipeline/intake`
+const ROUTE_PIPELINE_ATTACHMENTS = `${ROUTE_PREFIX}/pipeline/attachments`
+const ROUTE_PIPELINE_RUN = `${ROUTE_PREFIX}/pipeline/run`
+const ROUTE_PIPELINE_RUNS = `${ROUTE_PREFIX}/pipeline/runs`
+const ROUTE_PIPELINE_RUNS_STOP = `${ROUTE_PREFIX}/pipeline/runs/stop`
 const MAX_POST_BYTES = 64 * 1024
 const FAILURE_MAP_LIMIT = 500
 
@@ -146,12 +158,13 @@ function readRequestBody(req, maxBytes) {
 
 /**
  * @param {import('node:http').IncomingMessage} req
+ * @param {number} [maxBytes]
  * @returns {Promise<any>}
  */
-async function readJsonRequest(req) {
+async function readJsonRequest(req, maxBytes = MAX_POST_BYTES) {
   const essence = String(req.headers['content-type'] ?? '').split(';', 1)[0].trim().toLowerCase()
   if (essence !== 'application/json') throw new HttpError(415, 'content-type must be application/json')
-  const text = await readRequestBody(req, MAX_POST_BYTES)
+  const text = await readRequestBody(req, maxBytes)
   try {
     return JSON.parse(text)
   } catch {
@@ -773,10 +786,158 @@ async function loadModelCatalog(ctx) {
 }
 
 /**
+ * Extract the last committed assistant text from a standalone DSH session.
+ * @param {any} session
+ * @returns {Promise<string>}
+ */
+async function readLastAssistantText(session) {
+  if (session === undefined || typeof session.readEvents !== 'function') return ''
+  const endSeq = typeof session.seq === 'number' ? session.seq : 0
+  if (endSeq <= 0) return ''
+  const events = await session.readEvents(0, endSeq)
+  if (!Array.isArray(events)) return ''
+  for (let index = events.length - 1; index >= 0; index -= 1) {
+    const event = events[index]
+    if (event?.type !== 'assistant/message') continue
+    const content = event.data?.content ?? event.data?.message?.content ?? event.content
+    const text = extractText(content)
+    if (text !== '') return text
+  }
+  return ''
+}
+
+/**
+ * Resolve which project role should run for a Pipeline action.
+ * @param {string} directory
+ * @param {'research' | 'author' | 'role'} action
+ * @param {string} requestedRole
+ */
+async function resolvePipelineRole(directory, action, requestedRole) {
+  const loaded = await loadProjectConfig(directory)
+  const roles = loaded.config.roles
+  const available = Object.keys(roles)
+  const defaultName = action === 'research' ? 'researcher' : (action === 'author' ? 'author' : '')
+  const roleName = requestedRole !== '' ? requestedRole : defaultName
+  if (roleName === '' || !Object.hasOwn(roles, roleName)) {
+    throw new PipelineRunError(
+      400,
+      roleName === ''
+        ? `Select a role. Available roles: ${available.join(', ')}`
+        : `Role "${roleName}" is not configured in .dsh/team.yml. Available roles: ${available.join(', ')}`,
+    )
+  }
+  return { config: loaded.config, roleName, role: roles[roleName] }
+}
+
+/**
+ * Execute a standalone role run from the HTTP Pipeline route using the same
+ * model-fallback chain (`runRoleAttempts`) as `team_run`.
+ * @param {any} ctx
+ * @param {Map<string, any>} failures
+ * @param {{ directory: string, roleName: string, prompt: string, label: string, signal: AbortSignal }} params
+ */
+async function executePipelineRole(ctx, failures, params) {
+  const agents = ctx.get('agents')
+  if (agents === undefined || typeof agents.create !== 'function') {
+    throw new PipelineRunError(503, 'Agent service is unavailable in this profile')
+  }
+  const loaded = await loadProjectConfig(params.directory)
+  const role = loaded.config.roles[params.roleName]
+  if (role === undefined) {
+    throw new PipelineRunError(400, `Unknown team role "${params.roleName}"`)
+  }
+  const policy = modelPolicyFor(ctx, role)
+  const plan = planRoleRoutes(role, { ...policy, parentSelection: undefined })
+  if (plan.candidates.length === 0) {
+    throw new PipelineRunError(409, planError(params.roleName, plan, policy))
+  }
+  const instruction = await readRolePrompt(params.directory, role.prompt)
+  const fullPrompt = buildRolePrompt(params.roleName, instruction, params.prompt)
+  const run = await runRoleAttempts({
+    candidates: plan.candidates,
+    signal: params.signal,
+    async startAttempt(candidate) {
+      const sessionId = crypto.randomUUID()
+      const handle = await agents.create({
+        sessionId,
+        meta: { cwd: params.directory },
+        ...(candidate.agentOptions === undefined ? {} : { agentOptions: candidate.agentOptions }),
+        signal: params.signal,
+      })
+      const agentId = handle.agent?.id ?? sessionId
+      const onAbort = () => {
+        try {
+          handle.agent?.cancel?.('caller')
+        } catch {
+          // Disposal still unwinds the agent below.
+        }
+      }
+      if (params.signal.aborted) onAbort()
+      else params.signal.addEventListener('abort', onAbort, { once: true })
+
+      const result = (async () => {
+        try {
+          handle.agent.followup({
+            content: [{ type: 'text', text: fullPrompt }],
+            source: { kind: 'team-dashboard' },
+          })
+          await handle.agent.whenIdle()
+          const recorded = failures.get(agentId)
+          if (params.signal.aborted) {
+            return { stopReason: 'aborted', output: [] }
+          }
+          const text = await readLastAssistantText(handle.agent.session)
+          if (text === '' && recorded !== undefined) {
+            return { stopReason: 'error', diagnostic: recorded.message ?? recorded.code ?? 'Model request failed', output: [] }
+          }
+          return { stopReason: 'completed', output: text === '' ? [] : [{ type: 'text', text }] }
+        } catch (error) {
+          return {
+            stopReason: params.signal.aborted ? 'aborted' : 'error',
+            diagnostic: error instanceof Error ? error.message : String(error),
+            output: [],
+          }
+        } finally {
+          params.signal.removeEventListener('abort', onAbort)
+        }
+      })()
+
+      return {
+        childId: agentId,
+        result,
+        dispose: async () => {
+          params.signal.removeEventListener('abort', onAbort)
+          failures.delete(agentId)
+          await handle.dispose()
+        },
+      }
+    },
+    failureCodeOf: childId => failures.get(childId)?.code,
+  })
+  if (run.ok) {
+    const successAttempt = run.attempts.find(item => item.status === 'completed')
+      ?? run.attempts[run.attempts.length - 1]
+    return {
+      ok: true,
+      output: extractText(run.result.output),
+      model: successAttempt?.model ?? routeLabel(run.candidate, undefined),
+      attempts: run.attempts,
+    }
+  }
+  return {
+    ok: false,
+    output: '',
+    attempts: run.attempts,
+    error: run.failure?.message ?? `Role "${params.roleName}" failed`,
+  }
+}
+
+/**
  * @param {any} ctx
  * @param {ReturnType<typeof createCommandCenter>} commandCenter
+ * @param {ReturnType<typeof createPipelineRunner>} pipelineRunner
  */
-function registerRoutes(ctx, commandCenter) {
+function registerRoutes(ctx, commandCenter, pipelineRunner) {
   const workspacesHandler = async (req, res, peer) => {
     if (!allowOwnerMethod(req, res, peer, 'GET')) return
     try {
@@ -998,6 +1159,99 @@ function registerRoutes(ctx, commandCenter) {
     }
   }
 
+  const pipelineIntakeHandler = async (req, res, peer) => {
+    if (!allowOwnerMethod(req, res, peer, 'POST')) return
+    try {
+      const body = await readJsonRequest(req)
+      if (body === null || typeof body !== 'object' || Array.isArray(body)) {
+        throw new HttpError(400, 'request body must be a JSON object')
+      }
+      const workspaceId = typeof body.workspaceId === 'string' ? body.workspaceId.trim() : ''
+      const workspace = requireWorkspace(ctx, workspaceId)
+      const created = await createTaskInput(workspace.path, body)
+      sendJson(req, res, 201, { ok: true, workspaceId, task: created })
+    } catch (error) {
+      sendRouteError(req, res, error)
+    }
+  }
+
+  const pipelineAttachmentsHandler = async (req, res, peer) => {
+    if (!allowOwnerMethod(req, res, peer, 'POST')) return
+    try {
+      const body = await readJsonRequest(req, MAX_ATTACHMENT_JSON_BYTES)
+      if (body === null || typeof body !== 'object' || Array.isArray(body)) {
+        throw new HttpError(400, 'request body must be a JSON object')
+      }
+      const workspaceId = typeof body.workspaceId === 'string' ? body.workspaceId.trim() : ''
+      const workspace = requireWorkspace(ctx, workspaceId)
+      const saved = await saveTaskAttachment(workspace.path, body)
+      sendJson(req, res, 201, { ok: true, workspaceId, attachment: saved })
+    } catch (error) {
+      sendRouteError(req, res, error)
+    }
+  }
+
+  const pipelineRunHandler = async (req, res, peer) => {
+    if (!allowOwnerMethod(req, res, peer, 'POST')) return
+    try {
+      const body = await readJsonRequest(req)
+      if (body === null || typeof body !== 'object' || Array.isArray(body)) {
+        throw new HttpError(400, 'request body must be a JSON object')
+      }
+      const workspaceId = typeof body.workspaceId === 'string' ? body.workspaceId.trim() : ''
+      const workspace = requireWorkspace(ctx, workspaceId)
+      if (ctx.get('agents') === undefined) {
+        throw new HttpError(503, 'Agent service is unavailable in this profile')
+      }
+      const started = await pipelineRunner.start({
+        directory: workspace.path,
+        ticket: body.ticket,
+        action: body.action,
+        role: body.role,
+        note: body.note,
+      })
+      sendJson(req, res, 202, { workspaceId, ...started })
+    } catch (error) {
+      sendRouteError(req, res, error)
+    }
+  }
+
+  const pipelineRunsHandler = async (req, res, peer) => {
+    if (!allowOwnerMethod(req, res, peer, 'GET')) return
+    try {
+      const url = new URL(String(req.url), 'http://localhost')
+      const workspace = requireWorkspace(ctx, url.searchParams.get('workspaceId') ?? '')
+      const listing = await pipelineRunner.list(workspace.path)
+      let availableRoles = []
+      const loaded = await loadTeamConfig(workspace.path)
+      if (loaded.state === 'ok') availableRoles = Object.keys(loaded.config.roles)
+      sendJson(req, res, 200, {
+        workspace: { id: workspace.id, title: workspace.title, path: workspace.path },
+        agentServiceAvailable: ctx.get('agents') !== undefined,
+        roles: availableRoles,
+        ...listing,
+      })
+    } catch (error) {
+      sendRouteError(req, res, error)
+    }
+  }
+
+  const pipelineRunsStopHandler = async (req, res, peer) => {
+    if (!allowOwnerMethod(req, res, peer, 'POST')) return
+    try {
+      const body = await readJsonRequest(req)
+      if (body === null || typeof body !== 'object' || Array.isArray(body)) {
+        throw new HttpError(400, 'request body must be a JSON object')
+      }
+      const workspaceId = typeof body.workspaceId === 'string' ? body.workspaceId.trim() : ''
+      const workspace = requireWorkspace(ctx, workspaceId)
+      const result = await pipelineRunner.stop(workspace.path, body.runId)
+      sendJson(req, res, 200, result)
+    } catch (error) {
+      sendRouteError(req, res, error)
+    }
+  }
+
   ctx.effect(() => ctx.webServer.register({
     kind: 'exact',
     path: ROUTE_WORKSPACES,
@@ -1067,6 +1321,41 @@ function registerRoutes(ctx, commandCenter) {
     auth: 'required',
     handler: pipelineFileHandler,
   }), `team-dashboard: GET ${ROUTE_PIPELINE_FILE}`)
+
+  ctx.effect(() => ctx.webServer.register({
+    kind: 'exact',
+    path: ROUTE_PIPELINE_INTAKE,
+    auth: 'required',
+    handler: pipelineIntakeHandler,
+  }), `team-dashboard: POST ${ROUTE_PIPELINE_INTAKE}`)
+
+  ctx.effect(() => ctx.webServer.register({
+    kind: 'exact',
+    path: ROUTE_PIPELINE_ATTACHMENTS,
+    auth: 'required',
+    handler: pipelineAttachmentsHandler,
+  }), `team-dashboard: POST ${ROUTE_PIPELINE_ATTACHMENTS}`)
+
+  ctx.effect(() => ctx.webServer.register({
+    kind: 'exact',
+    path: ROUTE_PIPELINE_RUN,
+    auth: 'required',
+    handler: pipelineRunHandler,
+  }), `team-dashboard: POST ${ROUTE_PIPELINE_RUN}`)
+
+  ctx.effect(() => ctx.webServer.register({
+    kind: 'exact',
+    path: ROUTE_PIPELINE_RUNS,
+    auth: 'required',
+    handler: pipelineRunsHandler,
+  }), `team-dashboard: GET ${ROUTE_PIPELINE_RUNS}`)
+
+  ctx.effect(() => ctx.webServer.register({
+    kind: 'exact',
+    path: ROUTE_PIPELINE_RUNS_STOP,
+    auth: 'required',
+    handler: pipelineRunsStopHandler,
+  }), `team-dashboard: POST ${ROUTE_PIPELINE_RUNS_STOP}`)
 }
 
 /**
@@ -1075,8 +1364,15 @@ function registerRoutes(ctx, commandCenter) {
 export function apply(ctx) {
   const failures = new Map()
   const commandCenter = createCommandCenter({ getShell: () => ctx.get('shell') })
+  const pipelineRunner = createPipelineRunner({
+    resolveRole: (directory, action, requestedRole) => resolvePipelineRole(directory, action, requestedRole),
+    executeRole: params => executePipelineRole(ctx, failures, params),
+  })
   registerFailureObserver(ctx, failures)
   registerTools(ctx, failures, commandCenter)
-  registerRoutes(ctx, commandCenter)
-  ctx.effect(() => () => commandCenter.dispose(), 'team-dashboard: command center cleanup')
+  registerRoutes(ctx, commandCenter, pipelineRunner)
+  ctx.effect(() => () => {
+    commandCenter.dispose()
+    pipelineRunner.dispose()
+  }, 'team-dashboard: cleanup')
 }
