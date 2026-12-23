@@ -1,0 +1,13 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="team-dashboard-nodes" x1="10" y1="8" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67C7FE" />
+      <stop offset="1" stop-color="#3F77D8" />
+    </linearGradient>
+  </defs>
+  <path d="M15.7 12.6L12.2 22.2" stroke="url(#team-dashboard-nodes)" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M20.3 12.6L23.8 22.2" stroke="url(#team-dashboard-nodes)" stroke-width="2.2" stroke-linecap="round" />
+  <circle cx="18" cy="10" r="3.4" fill="url(#team-dashboard-nodes)" />
+  <circle cx="10" cy="25.5" r="3" fill="url(#team-dashboard-nodes)" fill-opacity="0.94" />
+  <circle cx="26" cy="25.5" r="3" fill="url(#team-dashboard-nodes)" fill-opacity="0.94" />
+</svg>

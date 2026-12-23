@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Team dashboard",
+    "description": "Shows roles, model chains, spec folders, configured commands and Make targets on a Team page, plus a read-only AI Pipeline page with G0–G5 stages, verdicts, warnings and safe text previews of task files. Supports team_roles, team_spawn, team_run, team_commands and team_command. Commands and Make targets are owner-run; agents may run only configured commands. team_run falls back on provider errors; model routes must be allowed in Plugins → Subagent. The plugin reads project files and can rewrite .dsh/team.yml when the owner edits model chains; it stores no secrets."
+  }
+}

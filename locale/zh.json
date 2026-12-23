@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "团队",
+    "description": "在 Team 页面上显示角色、模型链、规格文件夹、配置的命令和 Make 目标，并在只读的 AI 流水线页面显示 G0–G5 阶段、评审结论、警告和任务文件的安全文本预览。提供 team_roles、team_spawn、team_run、team_commands 和 team_command。命令和 Make 目标由所有者运行；代理只能运行已配置的命令。team_run 在提供方出错时切换到下一个允许的模型；模型路由必须在 Plugins → Subagent 中允许。该插件读取项目文件，并可在所有者编辑模型链时重写 .dsh/team.yml；不保存任何密钥。"
+  }
+}
